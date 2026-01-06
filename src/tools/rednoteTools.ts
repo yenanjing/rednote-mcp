@@ -33,7 +33,8 @@ export class RedNoteTools {
 
   async initialize(): Promise<void> {
     logger.info('Initializing browser and page')
-    this.browser = await this.authManager.getBrowser()
+    // 使用 headless 模式，后台运行
+    this.browser = await this.authManager.getBrowser(true)
     if (!this.browser) {
       throw new Error('Failed to initialize browser')
     }
